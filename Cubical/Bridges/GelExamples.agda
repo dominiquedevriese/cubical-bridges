@@ -3,6 +3,9 @@ module GelExamples where
 
 open import BridgePrims
 open import Agda.Builtin.Bool
+open import Cubical.Foundations.Prelude
+open import Cubical.Foundations.Univalence
+open import Cubical.Data.Sigma.Properties
 
 -- ------------------------------------------------------------------------
 -- -- Gel Types
@@ -47,6 +50,17 @@ module Relativity {ℓ} {A0 A1 : Type ℓ} where
   to-bridge : (A0 → A1 → Type ℓ)    →    BridgeP (λ x → Type ℓ) A0 A1
   to-bridge R = λ x → primGel A0 A1 R x
 
-  -- wip
-  -- rel-retract : ∀ (R : A0 → A1 → Type ℓ) → to-rel (to-bridge R) ≡ R
-  -- rel-retract R i a0 a1 = {!!}
+  rel-retract : ∀ (R : A0 → A1 → Type ℓ) → to-rel (to-bridge R) ≡ R
+  rel-retract R = funExt λ a0 →
+                  funExt λ a1 → ua (
+                    (λ q → prim^ungel (λ j → q j)) , 
+                    record { equiv-proof = λ p →
+                      ((λ x → prim^gel {R = R} a0 a1 p x) , ?) ,
+                      λ qq → ΣPathP ((subst (λ pp → (λ x → prim^gel a0 a1 pp x) ≡ fst qq) (snd qq) refl) , (λ i → {!!})) })
+
+
+
+
+  -- prim^gel : ∀ {ℓ} {A0 A1 : Type ℓ} {R : A0 → A1 → Type ℓ}
+  --              (M0 : A0) (M1 : A1) (P : R M0 M1) (@tick r : BI) →
+  --              primGel A0 A1 R r
