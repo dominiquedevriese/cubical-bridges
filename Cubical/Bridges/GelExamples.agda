@@ -55,8 +55,8 @@ module Relativity {ℓ} {A0 A1 : Type ℓ} where
                   funExt λ a1 → ua (
                     (λ q → prim^ungel (λ j → q j)) , 
                     record { equiv-proof = λ p →
-                      ((λ x → prim^gel {R = R} a0 a1 p x) , ?) ,
-                      λ qq → ΣPathP ((subst (λ pp → (λ x → prim^gel a0 a1 pp x) ≡ fst qq) (snd qq) refl) , (λ i → {!!})) })
+                      ((λ x → prim^gel {R = R} a0 a1 p x) , refl) ,
+                      λ qq i →  (λ y → prim^gel {R = R} a0 a1 (snd qq (~ i)) y) , λ k → snd qq (~ i ∨ k)  })
 
 
 
