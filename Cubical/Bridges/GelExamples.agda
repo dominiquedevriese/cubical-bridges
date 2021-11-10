@@ -1,4 +1,4 @@
-{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce #-}
+{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce -v tc.prim.ungel:30 #-}
 module GelExamples where
 
 open import BridgePrims
@@ -56,7 +56,7 @@ module Relativity {ℓ} {A0 A1 : Type ℓ} where
                   funExt λ a1 → isoToPath (iso
                     (λ q → prim^ungel (λ j → q j))
                     (λ p x → prim^gel {R = R} a0 a1 p x)
-                    (λ p →  {!!})
+                    (λ p →  refl)
                     (λ q → refl))
 
 
