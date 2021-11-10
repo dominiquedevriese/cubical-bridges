@@ -2,11 +2,11 @@
 module GelExamples where
 
 open import BridgePrims
+open import BridgeExamples
 open import Agda.Builtin.Bool
 open import Cubical.Foundations.Prelude
--- open import Cubical.Foundations.Univalence
--- open import Cubical.Data.Sigma.Properties
 open import Cubical.Foundations.Isomorphism
+open import Cubical.Foundations.Univalence
 
 -- ------------------------------------------------------------------------
 -- -- Gel Types
@@ -60,6 +60,9 @@ module Relativity {ℓ} {A0 A1 : Type ℓ} where
                     (λ q → refl))
 
 
+
+  bdg-retract : ∀ (Q : BridgeP (λ x → Type ℓ) A0 A1) → to-bridge (to-rel Q) ≡ Q
+  bdg-retract Q = BridgePPath.bridgePPath λ x → {!!}
 
 
 

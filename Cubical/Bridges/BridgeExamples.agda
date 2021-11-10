@@ -2,6 +2,7 @@
 module BridgeExamples where
 
 open import BridgePrims
+open import Cubical.Foundations.Prelude using (refl)
 
 ------------------------------------------------------------------------
 -- about bridges
@@ -114,40 +115,71 @@ module BridgeVBridge {ℓ} (BB : (@tick i j : BI) → Type ℓ) (a : (@tick i j 
 
 
 
--- -- BRIDGES vs PATHS
-module BridgeVPath {ℓ} {A : (@tick r : BI) → I → Type ℓ} {a : (@tick r : BI) (i : I) → A r i} where
-  
-  -- λ r i → a r i is a bridge between paths
-  lari : BridgeP
-         (λ r →  PathP (λ i → A r i) (a r i0)  (a r i1))
-         (λ i → a bi0 i)
-         (λ i → a bi1 i)
-  lari = λ r i → a r i
+-- BRIDGES vs PATHS
+module BridgePPathP {ℓ} (A : (@tick x : BI) → I → Type ℓ)
+                   (a00 : A bi0 i0) (a10 : A bi1 i0) (a01 : A bi0 i1) (a11 : A bi1 i1)
+                   (left : PathP (λ i → A bi0 i) a00 a01) (right : PathP (λ i → A bi1 i) a10 a11)
+                   (down : BridgeP (λ x → A x i0) a00 a10) (up : BridgeP (λ x → A x i1) a01 a11) where
+
+  --         up x
+  --       ---->-----
+  --       |        |
+  --left i |        |right i
+  --       |        |
+  --       ---->-----
+  --         down x
+  -- 
+  --   ^ i:I
+  --   |
+  --   -- > x : BI
+
+  -- to make a path between the bridges down and up, you need a bridge of paths between left and right
+  bridgePPathP : BridgeP (λ x → PathP (λ i → A x i) (down x) (up x)) left right →
+                 PathP (λ i → BridgeP (λ x → A x i) (left i) (right i)) down up
+  bridgePPathP q = λ i x → q x i
+
+
+module BridgePPath {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A bi1}
+                   {down up : BridgeP A a0 a1} where
+
+  bridgePPath : BridgeP (λ x → down x ≡ up x) refl refl →
+                 down ≡ up
+  bridgePPath q = λ i x → q x i
+
+open BridgePPath
 
   
-  -- λ i r → a r i is a path between bridges
-  lair : PathP
-         (λ i →  BridgeP (λ r → A r i) (a bi0 i)  (a bi1 i))
-         (λ r → a r i0)
-         (λ r → a r i1)
-  lair = λ i r → a r i
+  -- -- λ r i → a r i is a bridge between paths
+  -- lari : BridgeP
+  --        (λ r →  PathP (λ i → A r i) (a r i0)  (a r i1))
+  --        (λ i → a bi0 i)
+  --        (λ i → a bi1 i)
+  -- lari = λ r i → a r i
 
-  bdgPath-to-pathBdg :
-    BridgeP (λ r →  PathP (λ i → A r i) (a r i0)  (a r i1)) (λ i → a bi0 i) (λ i → a bi1 i) →
-    PathP (λ i →  BridgeP (λ r → A r i) (a bi0 i)  (a bi1 i)) (λ r → a r i0) (λ r → a r i1)
-  bdgPath-to-pathBdg bp = λ i r → bp r i
+  
+  -- -- λ i r → a r i is a path between bridges
+  -- lair : PathP
+  --        (λ i →  BridgeP (λ r → A r i) (a bi0 i)  (a bi1 i))
+  --        (λ r → a r i0)
+  --        (λ r → a r i1)
+  -- lair = λ i r → a r i
 
-  pathBdg-to-bdgPth :
-    PathP (λ i →  BridgeP (λ r → A r i) (a bi0 i)  (a bi1 i)) (λ r → a r i0) (λ r → a r i1) →
-    BridgeP (λ r →  PathP (λ i → A r i) (a r i0)  (a r i1)) (λ i → a bi0 i) (λ i → a bi1 i)
-  pathBdg-to-bdgPth = λ pb → λ r i → pb i r
+  -- bdgPath-to-pathBdg :
+  --   BridgeP (λ r →  PathP (λ i → A r i) (a r i0)  (a r i1)) (λ i → a bi0 i) (λ i → a bi1 i) →
+  --   PathP (λ i →  BridgeP (λ r → A r i) (a bi0 i)  (a bi1 i)) (λ r → a r i0) (λ r → a r i1)
+  -- bdgPath-to-pathBdg bp = λ i r → bp r i
 
-  -- one inverse condition of bdg versus path principle
-  bridgevPath : ∀ bp → PathP
-                        (λ _ → BridgeP (λ r →  PathP (λ i → A r i) (a r i0)  (a r i1)) (λ i → a bi0 i) (λ i → a bi1 i) )
-                        bp (pathBdg-to-bdgPth (bdgPath-to-pathBdg bp))
-  bridgevPath bp = λ x → bp
+  -- pathBdg-to-bdgPth :
+  --   PathP (λ i →  BridgeP (λ r → A r i) (a bi0 i)  (a bi1 i)) (λ r → a r i0) (λ r → a r i1) →
+  --   BridgeP (λ r →  PathP (λ i → A r i) (a r i0)  (a r i1)) (λ i → a bi0 i) (λ i → a bi1 i)
+  -- pathBdg-to-bdgPth = λ pb → λ r i → pb i r
 
-  -- the other one
-  pathvBridge  : ∀ pb → pb ≡ bdgPath-to-pathBdg ( pathBdg-to-bdgPth pb )
-  pathvBridge pb = λ i → pb
+  -- -- one inverse condition of bdg versus path principle
+  -- bridgevPath : ∀ bp → PathP
+  --                       (λ _ → BridgeP (λ r →  PathP (λ i → A r i) (a r i0)  (a r i1)) (λ i → a bi0 i) (λ i → a bi1 i) )
+  --                       bp (pathBdg-to-bdgPth (bdgPath-to-pathBdg bp))
+  -- bridgevPath bp = λ x → bp
+
+  -- -- the other one
+  -- pathvBridge  : ∀ pb → pb ≡ bdgPath-to-pathBdg ( pathBdg-to-bdgPth pb )
+  -- pathvBridge pb = λ i → pb
