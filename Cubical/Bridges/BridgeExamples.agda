@@ -117,9 +117,9 @@ module BridgeVBridge {ℓ} (BB : (@tick i j : BI) → Type ℓ) (a : (@tick i j 
 
 -- BRIDGES vs PATHS
 module BridgePPathP {ℓ} (A : (@tick x : BI) → I → Type ℓ)
-                   (a00 : A bi0 i0) (a10 : A bi1 i0) (a01 : A bi0 i1) (a11 : A bi1 i1)
+                   {a00 : A bi0 i0} {a10 : A bi1 i0} {a01 : A bi0 i1} {a11 : A bi1 i1}
                    (left : PathP (λ i → A bi0 i) a00 a01) (right : PathP (λ i → A bi1 i) a10 a11)
-                   (down : BridgeP (λ x → A x i0) a00 a10) (up : BridgeP (λ x → A x i1) a01 a11) where
+                   {down : BridgeP (λ x → A x i0) a00 a10} {up : BridgeP (λ x → A x i1) a01 a11} where
 
   --         up x
   --       ---->-----
@@ -134,6 +134,7 @@ module BridgePPathP {ℓ} (A : (@tick x : BI) → I → Type ℓ)
   --   -- > x : BI
 
   -- to make a path between the bridges down and up, you need a bridge of paths between left and right
+  -- usage bridgePPathP _A _left _right 
   bridgePPathP : BridgeP (λ x → PathP (λ i → A x i) (down x) (up x)) left right →
                  PathP (λ i → BridgeP (λ x → A x i) (left i) (right i)) down up
   bridgePPathP q = λ i x → q x i
@@ -145,8 +146,6 @@ module BridgePPath {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A 
   bridgePPath : BridgeP (λ x → down x ≡ up x) refl refl →
                  down ≡ up
   bridgePPath q = λ i x → q x i
-
-open BridgePPath
 
   
   -- -- λ r i → a r i is a bridge between paths

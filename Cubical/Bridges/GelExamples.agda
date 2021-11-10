@@ -7,6 +7,7 @@ open import Agda.Builtin.Bool
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Isomorphism
 open import Cubical.Foundations.Univalence
+open import Cubical.Foundations.Equiv.Base using (idEquiv)
 
 -- ------------------------------------------------------------------------
 -- -- Gel Types
@@ -61,11 +62,38 @@ module Relativity {ℓ} {A0 A1 : Type ℓ} where
 
 
 
+-- module BridgePPathP {ℓ} (A : (@tick x : BI) → I → Type ℓ)
+--                    {a00 : A bi0 i0} {a10 : A bi1 i0} {a01 : A bi0 i1} {a11 : A bi1 i1}
+--                    (left : PathP (λ i → A bi0 i) a00 a01) (right : PathP (λ i → A bi1 i) a10 a11)
+--                    {down : BridgeP (λ x → A x i0) a00 a10} {up : BridgeP (λ x → A x i1) a01 a11} where
+
+--   bridgePPathP : BridgeP (λ x → PathP (λ i → A x i) (down x) (up x)) left right →
+--                  PathP (λ i → BridgeP (λ x → A x i) (left i) (right i)) down up
+--   bridgePPathP q = λ i x → q x i
+
   bdg-retract : ∀ (Q : BridgeP (λ x → Type ℓ) A0 A1) → to-bridge (to-rel Q) ≡ Q
-  bdg-retract Q = BridgePPath.bridgePPath λ x → {!!}
+  bdg-retract Q = BridgePPathP.bridgePPathP 
+                    (λ x i → Type ℓ)
+                    refl
+                    refl
+                    λ x → {!ua ?!}
 
 
+--   --         up x
+--   --       ---->-----
+--   --       |        |
+--   --left i |        |right i
+--   --       |        |
+--   --       ---->-----
+--   --         down x
+--   -- 
+--   --   ^ i:I
+--   --   |
+--   --   -- > x : BI
+-- module SmTest {ℓ} {A0 A1 : Type ℓ} (Q : BridgeP (λ x → Type ℓ) A0 A1) where
 
+--   thing : A0 ≡ A0
+--   thing = ua {!!}
 
   -- prim^gel : ∀ {ℓ} {A0 A1 : Type ℓ} {R : A0 → A1 → Type ℓ}
   --              (M0 : A0) (M1 : A1) (P : R M0 M1) (@tick r : BI) →
