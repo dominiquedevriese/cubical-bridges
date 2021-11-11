@@ -60,41 +60,31 @@ module Relativity {ℓ} {A0 A1 : Type ℓ} where
                     (λ p →  refl)
                     (λ q → refl))
 
+  -- line-ua : (Q : BridgeP (λ x → Type ℓ) A0 A1) (@tick x : BI) →
+  --                             ( Iso (to-bridge (to-rel Q) x)  (Q x) ) ≃
+  --                             ( (to-bridge (to-rel Q) x) ≡ Q x )
+  -- line-ua Q x = isoToEquiv (iso
+  --                 (λ is → isoToPath is)
+  --                 (λ eq → subst (λ (thing : Type ℓ) → Iso (to-bridge (to-rel Q) x) thing) eq idIso)
+  --                 (λ eq → {!refl!})
+  --                 {!!})
 
 
--- module BridgePPathP {ℓ} (A : (@tick x : BI) → I → Type ℓ)
---                    {a00 : A bi0 i0} {a10 : A bi1 i0} {a01 : A bi0 i1} {a11 : A bi1 i1}
---                    (left : PathP (λ i → A bi0 i) a00 a01) (right : PathP (λ i → A bi1 i) a10 a11)
---                    {down : BridgeP (λ x → A x i0) a00 a10} {up : BridgeP (λ x → A x i1) a01 a11} where
-
---   bridgePPathP : BridgeP (λ x → PathP (λ i → A x i) (down x) (up x)) left right →
---                  PathP (λ i → BridgeP (λ x → A x i) (left i) (right i)) down up
---   bridgePPathP q = λ i x → q x i
+  toBrefl : {Q : BridgeP (λ x → Type ℓ) A0 A1} →
+            BridgeP (λ x → Iso (to-bridge (to-rel Q) x) (Q x)) idIso idIso →
+            BridgeP (λ x → (to-bridge (to-rel Q) x) ≡ Q x) refl refl
+  toBrefl qis = λ x → {!!}
 
   bdg-retract : ∀ (Q : BridgeP (λ x → Type ℓ) A0 A1) → to-bridge (to-rel Q) ≡ Q
-  bdg-retract Q = BridgePPathP.bridgePPathP 
-                    (λ x i → Type ℓ)
-                    refl
-                    refl
-                    λ x → {!ua ?!}
+  bdg-retract Q = BridgePPath.bridgePPath {!!}
 
 
---   --         up x
---   --       ---->-----
---   --       |        |
---   --left i |        |right i
---   --       |        |
---   --       ---->-----
---   --         down x
---   -- 
---   --   ^ i:I
---   --   |
---   --   -- > x : BI
--- module SmTest {ℓ} {A0 A1 : Type ℓ} (Q : BridgeP (λ x → Type ℓ) A0 A1) where
 
---   thing : A0 ≡ A0
---   thing = ua {!!}
+-- PathP : ∀ {ℓ} (A : I → Type ℓ+1) → A i0 → A i1 → Type ℓ+1
+--                   (λ _ → Type ℓ)    Q x     Q x
+-- Q x : Type ℓ. 
 
-  -- prim^gel : ∀ {ℓ} {A0 A1 : Type ℓ} {R : A0 → A1 → Type ℓ}
-  --              (M0 : A0) (M1 : A1) (P : R M0 M1) (@tick r : BI) →
-  --              primGel A0 A1 R r
+-- Path : (A : Type ℓ+1) → Type ℓ → Type ℓ → Type ℓ+1
+-- Path A a b = PathP (λ _ → A) a b
+
+
