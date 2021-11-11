@@ -147,6 +147,29 @@ module BridgePPath {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A 
                  down ≡ up
   bridgePPath q = λ i x → q x i
 
+
+module PathPBridgeP {ℓ} {A : (@tick x : BI) → I → Type ℓ}
+                   {a00 : A bi0 i0} {a10 : A bi1 i0} {a01 : A bi0 i1} {a11 : A bi1 i1}
+                   {left : PathP (λ i → A bi0 i) a00 a01} {right : PathP (λ i → A bi1 i) a10 a11}
+                   {down : BridgeP (λ x → A x i0) a00 a10} {up : BridgeP (λ x → A x i1) a01 a11} where
+
+  --         up x
+  --       ---->-----
+  --       |        |
+  --left i |        |right i
+  --       |        |
+  --       ---->-----
+  --         down x
+  -- 
+  --   ^ i:I
+  --   |
+  --   -- > x : BI
+
+  pathPBridgeP : PathP (λ i → BridgeP (λ x → A x i) (left i) (right i)) down up →
+                 BridgeP (λ x → PathP (λ i → A x i) (down x) (up x)) left right
+                 
+  pathPBridgeP p = λ x i → p i x
+
   
   -- -- λ r i → a r i is a bridge between paths
   -- lari : BridgeP

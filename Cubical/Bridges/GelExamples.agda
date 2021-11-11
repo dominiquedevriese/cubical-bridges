@@ -50,7 +50,11 @@ module PequivBridgeP {ℓ} {A B : (@tick x : BI) → Type ℓ} (I0 : A bi0 ≃ B
 
   pequivBridgeP : ∀ (H : (a0 : A bi0) (a1 : A bi1) → BridgeP A a0 a1 ≃ BridgeP B (I0 .fst a0) (I1 .fst a1)) →
                   BridgeP (λ x → A x ≃ B x) I0 I1
-  pequivBridgeP H = ΣBridgeP.ΣBridgeP  ((λ x → primExtent (I0 .fst) (I1 .fst) (λ a0 a1 → (H a0 a1) .fst) x) , {!!} )
+  pequivBridgeP H = subst2 (λ e0 e1 → BridgeP (λ x → A x ≃ B x) e0 e1) (pathToEquiv-ua I0)  (pathToEquiv-ua I1)
+                    (ChangeLine.change-line (λ x → A x ≡ B x) (λ x → A x ≃ B x) (ua I0) (ua I1)
+                    (λ x p → pathToEquiv p)
+                    {!!})
+
 
 
 
@@ -74,7 +78,7 @@ module Relativity {ℓ} {A0 A1 : Type ℓ} where
   bdg-retract : ∀ (Q : BridgeP (λ x → Type ℓ) A0 A1) → to-bridge (to-rel Q) ≡ Q
   bdg-retract Q = BridgePPath.bridgePPath (subst2 (λ ra0 ra1 → BridgeP (λ x → to-bridge (to-rel Q) x ≡ Q x) ra0 ra1) uaIdEquiv uaIdEquiv
                     (ChangeLine.change-line (λ x → to-bridge (to-rel Q) x ≃ Q x) (λ x → to-bridge (to-rel Q) x ≡ Q x) (idEquiv A0) (idEquiv A1)
-                      (λ x → λ e → ua e) ?))
+                      (λ x → λ e → ua e) ?)) --tc this leads to __IMPOSSIBLE__
 
 
 
