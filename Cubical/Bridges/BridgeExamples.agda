@@ -184,9 +184,18 @@ module BridgePPath {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A 
   -- pathvBridge pb = λ i → pb
 
 module ChangeLine {ℓA ℓB} (A : (@tick x : BI) → Type ℓA) (B : (@tick x : BI) → Type ℓB)
-                      {a0 : A bi0} {a1 : A bi1} where
+                      (a0 : A bi0) (a1 : A bi1) where
 
   change-line : ( nat : (@tick x : BI) → A x → B x ) → (BridgeP A a0 a1) →
               BridgeP B (nat bi0 a0) (nat bi1 a1)
   change-line nat q = λ x → nat x (q x)
                   
+
+
+
+module ΣBridgeP {ℓA ℓB} {A : (@tick x : BI) → Type ℓA} {B : (@tick x : BI) → A x → Type ℓB}
+                {o : Σ (A bi0) (B bi0)} {s : Σ (A bi1) (B bi1)} where
+
+  ΣBridgeP : Σ[ q ∈ BridgeP A (fst o) (fst s) ] BridgeP (λ x → B x (q x)) (snd o) (snd s)
+         → BridgeP (λ x → Σ (A x) (B x)) o s
+  ΣBridgeP  = λ (qbase , qover) → λ x → (qbase x , qover x)

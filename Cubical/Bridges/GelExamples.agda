@@ -3,6 +3,7 @@ module GelExamples where
 
 open import BridgePrims
 open import BridgeExamples
+open import ExtentExamples
 open import Agda.Builtin.Bool
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Isomorphism
@@ -44,6 +45,15 @@ module PlayGel {ℓ} {A0 A1 : Type ℓ} {R : A0 → A1 → Type ℓ} where
 
 
 
+-- pointwise equiv gives a bridge of equiv
+module PequivBridgeP {ℓ} {A B : (@tick x : BI) → Type ℓ} (I0 : A bi0 ≃ B bi0) (I1 : A bi1 ≃ B bi1) where
+
+  pequivBridgeP : ∀ (H : (a0 : A bi0) (a1 : A bi1) → BridgeP A a0 a1 ≃ BridgeP B (I0 .fst a0) (I1 .fst a1)) →
+                  BridgeP (λ x → A x ≃ B x) I0 I1
+  pequivBridgeP H = ΣBridgeP.ΣBridgeP  ((λ x → primExtent (I0 .fst) (I1 .fst) (λ a0 a1 → (H a0 a1) .fst) x) , {!!} )
+
+
+
 module Relativity {ℓ} {A0 A1 : Type ℓ} where
 
   to-rel : BridgeP (λ x → Type ℓ) A0 A1    →    (A0 → A1 → Type ℓ)
@@ -60,31 +70,11 @@ module Relativity {ℓ} {A0 A1 : Type ℓ} where
                     (λ p →  refl)
                     (λ q → refl))
 
-  -- line-ua : (Q : BridgeP (λ x → Type ℓ) A0 A1) (@tick x : BI) →
-  --                             ( Iso (to-bridge (to-rel Q) x)  (Q x) ) ≃
-  --                             ( (to-bridge (to-rel Q) x) ≡ Q x )
-  -- line-ua Q x = isoToEquiv (iso
-  --                 (λ is → isoToPath is)
-  --                 (λ eq → subst (λ (thing : Type ℓ) → Iso (to-bridge (to-rel Q) x) thing) eq idIso)
-  --                 (λ eq → {!refl!})
-  --                 {!!})
-
-
-  toBrefl : {Q : BridgeP (λ x → Type ℓ) A0 A1} →
-            BridgeP (λ x → Iso (to-bridge (to-rel Q) x) (Q x)) idIso idIso →
-            BridgeP (λ x → (to-bridge (to-rel Q) x) ≡ Q x) refl refl
-  toBrefl qis = λ x → {!!}
 
   bdg-retract : ∀ (Q : BridgeP (λ x → Type ℓ) A0 A1) → to-bridge (to-rel Q) ≡ Q
-  bdg-retract Q = BridgePPath.bridgePPath {!!}
+  bdg-retract Q = BridgePPath.bridgePPath (subst2 (λ ra0 ra1 → BridgeP (λ x → to-bridge (to-rel Q) x ≡ Q x) ra0 ra1) uaIdEquiv uaIdEquiv
+                    (ChangeLine.change-line (λ x → to-bridge (to-rel Q) x ≃ Q x) (λ x → to-bridge (to-rel Q) x ≡ Q x) (idEquiv A0) (idEquiv A1)
+                      (λ x → λ e → ua e) ?))
 
-
-
--- PathP : ∀ {ℓ} (A : I → Type ℓ+1) → A i0 → A i1 → Type ℓ+1
---                   (λ _ → Type ℓ)    Q x     Q x
--- Q x : Type ℓ. 
-
--- Path : (A : Type ℓ+1) → Type ℓ → Type ℓ → Type ℓ+1
--- Path A a b = PathP (λ _ → A) a b
 
 

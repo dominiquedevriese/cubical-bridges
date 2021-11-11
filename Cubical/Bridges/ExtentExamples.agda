@@ -38,6 +38,14 @@ module PlayExtent {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@
   -- related-retract q i = λ r → {!!}
 
 
+--following the cubical lib conventions
+module ΠBridgeP {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@tick x : BI) (a : A x) → Type ℓB}
+                  {N0 : (a0 : A bi0) → B bi0 a0} {N1 : (a1 : A bi1) → B bi1 a1} where
+
+
+  ΠBridgeP : ( (a0 : A bi0) (a1 : A bi1) (aa : BridgeP A a0 a1) → BridgeP (λ x → B x (aa x)) (N0 a0) (N1 a1) ) →
+             BridgeP (λ x → (a : A x) → B x a) N0 N1
+  ΠBridgeP NN = λ r M → primExtent N0 N1 NN r M
 
 module BetaExtent {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@tick x : BI) (a : A x) → Type ℓB}
                {N0 : (a0 : A bi0) → B bi0 a0} {N1 : (a1 : A bi1) → B bi1 a1}
