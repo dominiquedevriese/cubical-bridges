@@ -2,7 +2,7 @@
 module BridgeExamples where
 
 open import BridgePrims
-open import Cubical.Foundations.Prelude using (refl)
+open import Cubical.Foundations.Prelude
 
 ------------------------------------------------------------------------
 -- about bridges
@@ -140,7 +140,7 @@ module BridgePPathP {ℓ} (A : (@tick x : BI) → I → Type ℓ)
   bridgePPathP q = λ i x → q x i
 
 
-module BridgePPath {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A bi1}
+module _ {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A bi1}
                    {down up : BridgeP A a0 a1} where
 
   bridgePPath : BridgeP (λ x → down x ≡ up x) refl refl →
@@ -148,10 +148,10 @@ module BridgePPath {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A 
   bridgePPath q = λ i x → q x i
 
 
-module PathPBridgeP {ℓ} {A : (@tick x : BI) → I → Type ℓ}
+module PathPBridgeP {ℓ} (A : (@tick x : BI) → I → Type ℓ)
                    {a00 : A bi0 i0} {a10 : A bi1 i0} {a01 : A bi0 i1} {a11 : A bi1 i1}
                    {left : PathP (λ i → A bi0 i) a00 a01} {right : PathP (λ i → A bi1 i) a10 a11}
-                   {down : BridgeP (λ x → A x i0) a00 a10} {up : BridgeP (λ x → A x i1) a01 a11} where
+                   (down : BridgeP (λ x → A x i0) a00 a10) (up : BridgeP (λ x → A x i1) a01 a11) where
 
   --         up x
   --       ---->-----
@@ -169,6 +169,8 @@ module PathPBridgeP {ℓ} {A : (@tick x : BI) → I → Type ℓ}
                  BridgeP (λ x → PathP (λ i → A x i) (down x) (up x)) left right
                  
   pathPBridgeP p = λ x i → p i x
+
+
 
   
   -- -- λ r i → a r i is a bridge between paths
@@ -216,9 +218,19 @@ module ChangeLine {ℓA ℓB} (A : (@tick x : BI) → Type ℓA) (B : (@tick x :
 
 
 
-module ΣBridgeP {ℓA ℓB} {A : (@tick x : BI) → Type ℓA} {B : (@tick x : BI) → A x → Type ℓB}
+module _ {ℓA ℓB} {A : (@tick x : BI) → Type ℓA} {B : (@tick x : BI) → A x → Type ℓB}
                 {o : Σ (A bi0) (B bi0)} {s : Σ (A bi1) (B bi1)} where
 
   ΣBridgeP : Σ[ q ∈ BridgeP A (fst o) (fst s) ] BridgeP (λ x → B x (q x)) (snd o) (snd s)
          → BridgeP (λ x → Σ (A x) (B x)) o s
   ΣBridgeP  = λ (qbase , qover) → λ x → (qbase x , qover x)
+
+
+module _ {ℓ} {P : (@tick x : BI) → Type ℓ} (isp : (@tick x : BI) → isProp (P x)) {p0 : P bi0} {p1 : P bi1} where
+
+  affineToBridgeP : ( (@tick x : BI) → P x ) → BridgeP P p0 p1
+  affineToBridgeP f = subst2 (BridgeP P) (isp bi0 (f bi0) p0) (isp bi1 (f bi1) p1) λ x → f x
+
+
+
+

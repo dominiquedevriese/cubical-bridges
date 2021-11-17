@@ -2,7 +2,9 @@
 module ExtentExamples where
 
 open import BridgePrims
+open import BridgeExamples
 open import Agda.Builtin.Bool
+open import Cubical.Foundations.Prelude using (refl ; funExt)
 
 
 ------------------------------------------------------------------------
@@ -35,7 +37,7 @@ module PlayExtent {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@
   -- try C-u C-u C-C C-t the target type
 
   -- related-retract : (q : related) -> q ≡ bf-hard ( bf-easy q )
-  -- related-retract q i = λ r → {!!}
+  -- related-retract q = bridgePPath λ x → funExt λ a → {!!}
 
 
 --following the cubical lib conventions

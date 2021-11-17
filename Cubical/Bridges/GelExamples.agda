@@ -1,4 +1,4 @@
-{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce -v tc.prim.ungel:30 #-}
+{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce -v tc.prim.extent:30 #-}
 module GelExamples where
 
 open import BridgePrims
@@ -9,6 +9,7 @@ open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Isomorphism
 open import Cubical.Foundations.Univalence
 open import Cubical.Foundations.Equiv.Base using (idEquiv)
+open import Cubical.Foundations.Equiv
 
 -- ------------------------------------------------------------------------
 -- -- Gel Types
@@ -48,12 +49,37 @@ module PlayGel {ℓ} {A0 A1 : Type ℓ} {R : A0 → A1 → Type ℓ} where
 -- pointwise equiv gives a bridge of equiv
 module PequivBridgeP {ℓ} {A B : (@tick x : BI) → Type ℓ} (I0 : A bi0 ≃ B bi0) (I1 : A bi1 ≃ B bi1) where
 
+  -- (H : (a0 : A bi0) (a1 : A bi1) → BridgeP A a0 a1 ≃ BridgeP B (I0 .fst a0) (I1 .fst a1)) →
+  pathBridgeLemma : PathP (λ i → BridgeP (λ x → Type ℓ) (ua I0 i) (ua I1 i)) (λ x → A x) (λ x → B x) →
+                    BridgeP (λ x → A x ≡ B x) (ua I0) (ua I1)
+  pathBridgeLemma p = λ x i → p i x
+
+
   pequivBridgeP : ∀ (H : (a0 : A bi0) (a1 : A bi1) → BridgeP A a0 a1 ≃ BridgeP B (I0 .fst a0) (I1 .fst a1)) →
                   BridgeP (λ x → A x ≃ B x) I0 I1
-  pequivBridgeP H = subst2 (λ e0 e1 → BridgeP (λ x → A x ≃ B x) e0 e1) (pathToEquiv-ua I0)  (pathToEquiv-ua I1)
-                    (ChangeLine.change-line (λ x → A x ≡ B x) (λ x → A x ≃ B x) (ua I0) (ua I1)
-                    (λ x p → pathToEquiv p)
-                    {!!})
+  pequivBridgeP H = ΣBridgeP ((λ x → primExtent (I0 .fst) (I1 .fst) (λ a0 a1 → H a0 a1 .fst) x) ,
+                              affineToBridgeP (λ x → isPropIsEquiv _) λ x →
+                              isoToIsEquiv (iso
+                                (primExtent (I0 .fst) (I1 .fst) (λ a0 a1 → H a0 a1 .fst) x)
+                                (primExtent (invEq I0) (invEq I1 ) (λ (b0 : B bi0) (b1 : B bi1) (bb : BridgeP B b0 b1) →
+                                  invEq ( H (invEq I0 b0) (invEq I1 b1) ) (subst2 (BridgeP B) (sym (secEq I0 b0)) (sym (secEq I1 b1)) bb) ) x)
+                                {!!} {!!}))
+
+  -- pequivBridgeP' : (H : (a0 : A bi0) (a1 : A bi1) → BridgeP A a0 a1 ≃ BridgeP B (I0 .fst a0) (I1 .fst a1))
+  --                  (@tick x : BI) → A x ≃ B x
+  -- pequivBridgeP' H = λ x → isoToEquiv (iso
+  --                             (primExtent (I0 .fst) (I1 .fst) (λ a0 a1 → H a0 a1 .fst) x)
+  --                             (primExtent (invEq I0) (invEq I1 ) (λ (b0 : B bi0) (b1 : B bi1) (bb : BridgeP (λ y → B y) b0 b1) →
+  --                               invEq ( H (invEq I0 b0) (invEq I1 b1) )  (subst2 (λ bb0 bb1 → BridgeP B bb0 bb1) (sym (secEq I0 b0)) (sym (secEq I1 b1)) bb) ) x)
+  --                             (λ b → {!!})
+  --                             {!!})
+
+  -- pequivBridgeP : ∀ (H : (a0 : A bi0) (a1 : A bi1) → BridgeP A a0 a1 ≃ BridgeP B (I0 .fst a0) (I1 .fst a1)) →
+  --                 BridgeP (λ x → A x ≃ B x) I0 I1
+  -- pequivBridgeP H = subst2 (λ e0 e1 → BridgeP (λ x → A x ≃ B x) e0 e1) (pathToEquiv-ua I0)  (pathToEquiv-ua I1)
+  --                   (ChangeLine.change-line (λ x → A x ≡ B x) (λ x → A x ≃ B x) (ua I0) (ua I1)
+  --                   (λ x p → pathToEquiv p)
+  --                   (pathBridgeLemma {!!}) )
 
 
 
@@ -75,10 +101,10 @@ module Relativity {ℓ} {A0 A1 : Type ℓ} where
                     (λ q → refl))
 
 
-  bdg-retract : ∀ (Q : BridgeP (λ x → Type ℓ) A0 A1) → to-bridge (to-rel Q) ≡ Q
-  bdg-retract Q = BridgePPath.bridgePPath (subst2 (λ ra0 ra1 → BridgeP (λ x → to-bridge (to-rel Q) x ≡ Q x) ra0 ra1) uaIdEquiv uaIdEquiv
-                    (ChangeLine.change-line (λ x → to-bridge (to-rel Q) x ≃ Q x) (λ x → to-bridge (to-rel Q) x ≡ Q x) (idEquiv A0) (idEquiv A1)
-                      (λ x → λ e → ua e) ?)) --tc this leads to __IMPOSSIBLE__
+  -- bdg-retract : ∀ (Q : BridgeP (λ x → Type ℓ) A0 A1) → to-bridge (to-rel Q) ≡ Q
+  -- bdg-retract Q = BridgePPath.bridgePPath (subst2 (λ ra0 ra1 → BridgeP (λ x → to-bridge (to-rel Q) x ≡ Q x) ra0 ra1) uaIdEquiv uaIdEquiv
+  --                   (ChangeLine.change-line (λ x → to-bridge (to-rel Q) x ≃ Q x) (λ x → to-bridge (to-rel Q) x ≡ Q x) (idEquiv A0) (idEquiv A1)
+  --                     (λ x → λ e → ua e) ?)) --tc this leads to __IMPOSSIBLE__
 
 
 
