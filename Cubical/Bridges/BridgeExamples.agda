@@ -1,7 +1,7 @@
 {-# OPTIONS --cubical --guarded --bridges --no-fast-reduce #-}
-module BridgeExamples where
+module Cubical.Bridges.BridgeExamples where
 
-open import BridgePrims
+open import Cubical.Bridges.BridgePrims
 open import Cubical.Foundations.Prelude
 
 ------------------------------------------------------------------------

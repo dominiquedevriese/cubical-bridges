@@ -1,9 +1,9 @@
 {-# OPTIONS --cubical --guarded --bridges --no-fast-reduce -v tc.prim.extent:30 #-}
-module GelExamples where
+module Cubical.Bridges.GelExamples where
 
-open import BridgePrims
-open import BridgeExamples
-open import ExtentExamples
+open import Cubical.Bridges.BridgePrims
+open import Cubical.Bridges.BridgeExamples
+open import Cubical.Bridges.ExtentExamples
 open import Agda.Builtin.Bool
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Isomorphism

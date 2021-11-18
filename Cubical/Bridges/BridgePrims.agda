@@ -1,5 +1,5 @@
 {-# OPTIONS --cubical --guarded --bridges --no-fast-reduce #-} -- -v tc.conv.gel:40 -v tc.conv.atom:50
-module BridgePrims where
+module Cubical.Bridges.BridgePrims where
 
 -- this is a reproduction of test/Succeed/LaterPrims.agda and-or Agda.Primitive.Cubical
 

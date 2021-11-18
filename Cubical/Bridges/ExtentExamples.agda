@@ -1,8 +1,8 @@
 {-# OPTIONS --cubical --guarded --bridges --no-fast-reduce #-}
-module ExtentExamples where
+module Cubical.Bridges.ExtentExamples where
 
-open import BridgePrims
-open import BridgeExamples
+open import Cubical.Bridges.BridgePrims
+open import Cubical.Bridges.BridgeExamples
 open import Agda.Builtin.Bool
 open import Cubical.Foundations.Prelude using (refl ; funExt)
 
