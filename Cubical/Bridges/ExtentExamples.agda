@@ -37,7 +37,21 @@ module PlayExtent {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@
   -- try C-u C-u C-C C-t the target type
 
   -- related-retract : (q : related) -> q ≡ bf-hard ( bf-easy q )
-  -- related-retract q = bridgePPath λ x → funExt λ a → {!!}
+  -- related-retract q = bridgePPath λ x → funExt λ a → primExtent {B = λ x a → q x a ≡ primExtent N0 N1 (λ c0 c1 cc y → q y (cc y)) x a}
+  --                                                        (λ a0 → refl) (λ a1 → refl)
+  --                                                        (λ a0 a1 aa z  → refl) x a
+
+
+-- primitive
+--   primExtent : ∀ {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@tick x : BI) (a : A x) → Type ℓB}
+--                (N0 : (a0 : A bi0) → B bi0 a0)
+--                (N1 : (a1 : A bi1) → B bi1 a1)
+--                (NN : (a0 : A bi0) (a1 : A bi1) (aa : BridgeP A a0 a1) → BridgeP (λ x → B x (aa x)) (N0 a0) (N1 a1))
+--                (@tick r : BI) (M : A r) →
+--                B r M
+
+-- primExtent {A = A} {B = λ x a → q x a ≡ primExtent N0 N1 (λ c0 c1 cc y → q y (cc y)) x a} (λ a0 → refl) (λ a1 → refl) (λ a0 a1 aa z  → refl) x a
+
 
 
 --following the cubical lib conventions
