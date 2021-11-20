@@ -21,7 +21,7 @@ open import Cubical.Foundations.Id
            ; isSet         to isSetId
            ; isEquiv       to isEquivId
            ; equivIsEquiv  to equivIsEquivId
-           ; refl          to reflId
+           ; refl          to reflIdd
            ; ∥_∥           to propTruncId
            ; ∣_∣           to incId
            ; isPropIsContr to isPropIsContrId

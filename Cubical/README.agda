@@ -35,7 +35,7 @@ import Cubical.HITs.Everything
 import Cubical.Codata.Everything
 
 -- Papers
-import Cubical.Papers.Everything
+-- import Cubical.Papers.Everything
 
 -- Properties and proofs about relations
 import Cubical.Relation.Everything
@@ -44,7 +44,7 @@ import Cubical.Relation.Everything
 import Cubical.Categories.Everything
 
 -- Homotopy theory
-import Cubical.Homotopy.Everything
+-- import Cubical.Homotopy.Everything
 
 -- Properties and kinds of Modalities
 import Cubical.Modalities.Everything
@@ -55,13 +55,13 @@ import Cubical.Experiments.Everything
 -- Other modules (TODO: add descriptions)
 import Cubical.Induction.Everything
 import Cubical.Structures.Everything
-import Cubical.ZCohomology.Everything
+-- import Cubical.ZCohomology.Everything
 
 -- Algebra library (in development)
 import Cubical.Algebra.Everything
 
 -- Various talks
-import Cubical.Talks.Everything
+-- import Cubical.Talks.Everything
 
 -- Reflection
 import Cubical.Reflection.Everything
