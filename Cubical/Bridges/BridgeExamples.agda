@@ -1,4 +1,4 @@
-{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce #-}
+{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce -v tc.constr:60 -v tc.conv:50 -v tc.cover.iapply:40 -v tc.iapply:40 -v tc.conv.face:40 #-} -- 
 module Cubical.Bridges.BridgeExamples where
 
 open import Cubical.Bridges.BridgePrims
@@ -15,6 +15,11 @@ module PlayBridgeP {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A 
   -- need f : (i:BI) → A i such that p 0 = a0,  p 1 = a1 definitionally.
   mk-bridge : (f : (@tick i : BI) → A i) → BridgeP A (f bi0) (f bi1)
   mk-bridge f = λ i → f i
+
+
+
+  mmk : (f : (@tick i : BI) → A i) → BridgeP A (f bi0) (f bi1)
+  mmk f x = {!!}
 
   -- -- endpoints failure:
   -- fail-cstbridge : BridgeP (λ i → Bool) false true

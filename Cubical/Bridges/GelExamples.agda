@@ -63,7 +63,14 @@ module PequivBridgeP {ℓ} {A B : (@tick x : BI) → Type ℓ} (I0 : A bi0 ≃ B
                                 (primExtent (I0 .fst) (I1 .fst) (λ a0 a1 → H a0 a1 .fst) x)
                                 (primExtent (invEq I0) (invEq I1 ) (λ (b0 : B bi0) (b1 : B bi1) (bb : BridgeP B b0 b1) →
                                   invEq ( H (invEq I0 b0) (invEq I1 b1) ) (subst2 (BridgeP B) (sym (secEq I0 b0)) (sym (secEq I1 b1)) bb) ) x)
-                                {!!} {!!}))
+                                (λ b → {!!}) {!!}))
+
+  -- primExtent : ∀ {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@tick x : BI) (a : A x) → Type ℓB}
+  --              (N0 : (a0 : A bi0) → B bi0 a0)
+  --              (N1 : (a1 : A bi1) → B bi1 a1)
+  --              (NN : (a0 : A bi0) (a1 : A bi1) (aa : BridgeP A a0 a1) → BridgeP (λ x → B x (aa x)) (N0 a0) (N1 a1))
+  --              (@tick r : BI) (M : A r) →
+  --              B r M
 
   -- pequivBridgeP' : (H : (a0 : A bi0) (a1 : A bi1) → BridgeP A a0 a1 ≃ BridgeP B (I0 .fst a0) (I1 .fst a1))
   --                  (@tick x : BI) → A x ≃ B x

@@ -1,4 +1,4 @@
-{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce #-}
+{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce -v tc.prim.extent:30 -v tc.meta.assign:30 #-}
 module Cubical.Bridges.ExtentExamples where
 
 open import Cubical.Bridges.BridgePrims
@@ -36,10 +36,10 @@ module PlayExtent {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@
   -- TODO: issue #2 on my fork: when computing under lambdas, types of vars are forgotten which messes up the fv analysis
   -- try C-u C-u C-C C-t the target type
 
-  -- related-retract : (q : related) -> q ≡ bf-hard ( bf-easy q )
-  -- related-retract q = bridgePPath λ x → funExt λ a → primExtent {B = λ x a → q x a ≡ primExtent N0 N1 (λ c0 c1 cc y → q y (cc y)) x a}
-  --                                                        (λ a0 → refl) (λ a1 → refl)
-  --                                                        (λ a0 a1 aa z  → refl) x a
+  related-retract : (q : related) -> q ≡ bf-hard ( bf-easy q )
+  related-retract q = bridgePPath λ x → funExt λ a → primExtent {B = λ x a → q x a ≡ primExtent N0 N1 (λ c0 c1 cc y → q y (cc y)) x a}
+                                                       (λ a0 → refl) (λ a1 → refl) (λ a0 a1 aa y → refl) x a
+
 
 
 -- primitive
