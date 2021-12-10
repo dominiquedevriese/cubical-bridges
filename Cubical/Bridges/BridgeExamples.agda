@@ -1,4 +1,4 @@
-{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce -v tc.constr:60 -v tc.conv:50 -v tc.cover.iapply:40 -v tc.iapply:40 -v tc.conv.face:40 #-} -- 
+{-# OPTIONS --cubical --guarded --bridges --no-fast-reduce -v tc.constr:60 -v tc.conv:50 -v tc.cover.iapply:40 -v tc.iapply:40 -v tc.conv.face:40 -v tc.conv.bridgeface:40 -v conv.forall:40 #-} -- 
 module Cubical.Bridges.BridgeExamples where
 
 open import Cubical.Bridges.BridgePrims
@@ -7,6 +7,12 @@ open import Cubical.Foundations.Prelude
 ------------------------------------------------------------------------
 -- about bridges
 ------------------------------------------------------------------------
+
+-- module testCubicalInterval {ℓ} {A : (i : I) → Type ℓ} {a0 : A i0} {a1 : A i1}
+--                            {B : Type ℓ} {b0 b1 : B} where
+
+--   mk-path : (f : (i : I) → A i)  → PathP A (f i0) (f i1)
+--   mk-path f i = {!!}
 
 module PlayBridgeP {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A bi1}
                    {B : Type ℓ} {b0 b1 : B} where
@@ -17,9 +23,11 @@ module PlayBridgeP {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A 
   mk-bridge f = λ i → f i
 
 
-
   mmk : (f : (@tick i : BI) → A i) → BridgeP A (f bi0) (f bi1)
-  mmk f x = {!!}
+  mmk f x = f x
+
+
+
 
   -- -- endpoints failure:
   -- fail-cstbridge : BridgeP (λ i → Bool) false true
