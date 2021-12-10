@@ -19,7 +19,7 @@ module PlayBridgeP {ℓ} {A : (@tick x : BI) → Type ℓ} {a0 : A bi0} {a1 : A 
 
 
   mmk : (f : (@tick i : BI) → A i) → BridgeP A (f bi0) (f bi1)
-  mmk f x = {!!}
+  mmk f x = f x
 
   -- -- endpoints failure:
   -- fail-cstbridge : BridgeP (λ i → Bool) false true
