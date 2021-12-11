@@ -54,6 +54,10 @@ module PequivBridgeP {ℓ} {A B : (@tick x : BI) → Type ℓ} (I0 : A bi0 ≃ B
                     BridgeP (λ x → A x ≡ B x) (ua I0) (ua I1)
   pathBridgeLemma p = λ x i → p i x
 
+  HforB : (H : (a0 : A bi0) (a1 : A bi1) → BridgeP A a0 a1 ≃ BridgeP B (I0 .fst a0) (I1 .fst a1))
+           (b0 : B bi0) (b1 : B bi1) → BridgeP A (invEq I0 b0) (invEq I1 b1) ≃ BridgeP B b0 b1
+  HforB H b0 b1 = subst2 (λ c0 c1 → BridgeP A (invEq I0 b0) (invEq I1 b1) ≃ BridgeP B c0 c1) (secEq I0 b0) (secEq I1 b1) (H (invEq I0 b0) (invEq I1 b1))
+
 
   pequivBridgeP : ∀ (H : (a0 : A bi0) (a1 : A bi1) → BridgeP A a0 a1 ≃ BridgeP B (I0 .fst a0) (I1 .fst a1)) →
                   BridgeP (λ x → A x ≃ B x) I0 I1
@@ -61,9 +65,13 @@ module PequivBridgeP {ℓ} {A B : (@tick x : BI) → Type ℓ} (I0 : A bi0 ≃ B
                               affineToBridgeP (λ x → isPropIsEquiv _) λ x →
                               isoToIsEquiv (iso
                                 (primExtent (I0 .fst) (I1 .fst) (λ a0 a1 → H a0 a1 .fst) x)
-                                (primExtent (invEq I0) (invEq I1 ) (λ (b0 : B bi0) (b1 : B bi1) (bb : BridgeP B b0 b1) →
-                                  invEq ( H (invEq I0 b0) (invEq I1 b1) ) (subst2 (BridgeP B) (sym (secEq I0 b0)) (sym (secEq I1 b1)) bb) ) x)
-                                (λ b → {!!}) {!!}))
+                                (primExtent (invEq I0) (invEq I1) (λ (b0 : B bi0) (b1 : B bi1) (bb : BridgeP B b0 b1) →
+                                  invEq (HforB H b0 b1) bb) x)
+                                (λ b → primExtent {B = λ x b → primExtent (I0 .fst) (I1 .fst) (λ a0 a1 → H a0 a1 .fst) x
+                                                                   (primExtent (invEq I0) (invEq I1) (λ b0 b1 → invEq (HforB H b0 b1)) x
+                                                                     b) ≡ b} (secEq I0) (secEq I1) (λ b0 b1 bb → λ y → {!!}) x b)
+                                {!!}))
+
 
   -- primExtent : ∀ {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@tick x : BI) (a : A x) → Type ℓB}
   --              (N0 : (a0 : A bi0) → B bi0 a0)
