@@ -70,7 +70,19 @@ module PequivBridgeP {ℓ} {A B : (@tick x : BI) → Type ℓ} (I0 : A bi0 ≃ B
                                 (λ b → primExtent {B = λ x b → primExtent (I0 .fst) (I1 .fst) (λ a0 a1 → H a0 a1 .fst) x
                                                                    (primExtent (invEq I0) (invEq I1) (λ b0 b1 → invEq (HforB H b0 b1)) x
                                                                      b) ≡ b} (secEq I0) (secEq I1) (λ b0 b1 bb → λ y → {!!}) x b)
+                                                                     -- 1st arg of H should be   I0^-1 b0   and not   I0^-1   itself
                                 {!!}))
+
+  -- this guy is supposed to have type BridgeP A a0 a1
+  -- (λ r →
+  --    transp (λ i → BridgeP A (invEq I0 b0) (invEq I1 b1)) i0
+  --    (fst
+  --     (fst
+  --      (equiv-proof (snd (H (invEq I0 b0) (invEq I1 b1)))
+  --       (transp (λ j → BridgeP B (secEq I0 b0 (~ j)) (secEq I1 b1 (~ j)))
+  --        i0 (λ r₁ → bb r₁)))))
+  --    r)
+
 
 
   -- primExtent : ∀ {ℓA ℓB : Level} {A : (@tick x : BI) → Type ℓA} {B : (@tick x : BI) (a : A x) → Type ℓB}
